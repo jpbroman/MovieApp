@@ -138,6 +138,7 @@ public class MovieDbTests
         await db.SaveChangesAsync();
 
         var retrievedDetails = await db.MovieDetails.FirstOrDefaultAsync();
+        Assert.NotNull(retrievedDetails);
         Assert.Equal("A computer hacker learns about the true nature of reality and his role in the war against its controllers.", retrievedDetails.Synopsis);
     }
 
